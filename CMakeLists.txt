@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.16)
+project(edit_music VERSION 1.1 LANGUAGES CXX)
+
+enable_testing()  # Must be in the top-level CMakeLists
+
+find_package(TagLib REQUIRED)
+
+# Use FetchContent to fetch GoogleTest (recommended, no manual installation needed)
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.14.0
+)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+set(LIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/headers")
+
+add_library(audio_lib STATIC
+    "${LIB_DIR}/audioprocessor.cpp"
+    "${LIB_DIR}/threadpool.cpp"
+    "${LIB_DIR}/text_utils.cpp"
+)
+target_include_directories(audio_lib PUBLIC "${LIB_DIR}")
+target_link_libraries(audio_lib PUBLIC TagLib::tag)  # Public because tests also need TagLib
+
+# Your original executables
+add_executable(edit_music edit_music.cpp)
+target_link_libraries(edit_music PRIVATE audio_lib)
+
+add_executable(yo_kaze yo_kaze.cpp)
+target_link_libraries(yo_kaze PRIVATE audio_lib)
+
+# Test executable
+add_executable(tests _tests/tests.cpp)
+target_link_libraries(tests PRIVATE audio_lib GTest::gtest_main)
+
+# Let CTest automatically discover tests
+include(GoogleTest)
+gtest_discover_tests(tests)
