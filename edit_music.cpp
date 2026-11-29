@@ -1,6 +1,7 @@
 #include <iostream>
 #include "audioprocessor.h"
 #include "threadpool.h"
+#include "configfile.h"
 #include <algorithm>
 
 using namespace std;
@@ -9,6 +10,10 @@ const vector<string> VALID = {".mp3", ".opus", ".m4a"};
 const string FILE_PATH = fs::absolute(__FILE__).string();
 
 int main(int argc, char *argv[]){
+    ConfigFile configFile;
+    if (!configFile.load("config.txt"))
+        cout << "file didn't load" << endl;
+
     AudioProcessor p;
     ThreadPool t;
     string logs,
@@ -17,7 +22,7 @@ int main(int argc, char *argv[]){
     ARTIST,
     GENRE,
     NORMALIZED_DIR,
-    DEFAULT_DIR="/home/smart/Music/_Music Downloads/_singletons/";
+    DEFAULT_DIR=configFile.get("default_dir");
 
     bool TITLE_FLAG = false;
 
