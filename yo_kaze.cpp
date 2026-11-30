@@ -110,15 +110,6 @@ int main (int argc, char * argv[])
         });
     } 
 
-    /*for (size_t i = 0; i < entries.size(); ++i) {
-        p.YoKaze(
-            entries[i].path().string(),
-            ALBUM,
-            GENRE,
-            OUTPUT_DIR
-        );
-    } */
-
     cout << "Waiting for all tasks to complete..." << endl;
     t.wait();
 

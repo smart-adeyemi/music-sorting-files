@@ -52,7 +52,7 @@ void AudioProcessor::make_copy(
 {
     try 
     {
-    std::filesystem::copy_file(src, des, std::filesystem::copy_options::skip_existing);
+        std::filesystem::copy_file(src, des, std::filesystem::copy_options::skip_existing);
     } 
     catch (const std::filesystem::filesystem_error &e) 
     {
@@ -198,6 +198,73 @@ void AudioProcessor::makeYoKazeLogFile(
 
     LogFile.close();
 }
+
+std::string setTags(
+    auto * tag,
+    std::string basename,
+    std::string title,
+    std::string og_title,
+    std::string album,
+    std::string og_album,
+    std::string artist,
+    std::string og_artist,
+    std::string genre,
+    std::string og_genre,
+    bool title_flag
+    )
+{
+    std::string logs;
+    if (!album.empty())
+    {
+        tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
+        logs += "set album: " + album + "\n";
+    }
+    else
+    {
+        tag->setAlbum(TagLib::String(og_album, TagLib::String::UTF8));
+        logs += "stuck with album: " + og_album + "\n";
+    }
+
+    if (!artist.empty())
+    {
+        tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
+        logs += "set artist: " + artist + "\n";
+    }
+    else
+    {
+        tag->setArtist(TagLib::String(og_artist, TagLib::String::UTF8));
+        logs += "stuck with artist: " + og_artist + "\n";
+    }
+
+    if (!genre.empty())
+    {
+        tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
+        logs += "set genre: " + genre + "\n";
+    }
+    else
+    {
+        tag->setGenre(TagLib::String(og_genre, TagLib::String::UTF8));
+        logs += "stuck with genre: " + og_genre + "\n";
+    }
+    
+    if (!title.empty())
+    {
+        tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
+        logs += "set title: " + title + "\n";
+    }
+    else if (title_flag)
+    {
+        tag->setTitle(TagLib::String(basename, TagLib::String::UTF8));
+        logs += "set title: " + basename + "\n";
+    }
+    else
+    {
+        tag->setTitle(TagLib::String(og_title, TagLib::String::UTF8));
+        logs += "stuck with title: " + og_title + "\n";
+    }
+
+    return logs;
+};
 
 void AudioProcessor::processFile(
         std::string file,
@@ -383,7 +450,21 @@ void AudioProcessor::processFile(
             //f.save();
         }
 
-        
+        logs += setTags(
+            tag,
+            basename,
+            title,
+            og_title,
+            album,
+            og_album,
+            artist,
+            og_artist,
+            genre,
+            og_genre,
+            title_flag
+        );
+        f.save();
+        /*
         if (!album.empty())
         {
             tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
@@ -434,6 +515,7 @@ void AudioProcessor::processFile(
         }
 
         f.save();
+        */
     }
     else if (extension == ".flac")
     {
@@ -472,6 +554,21 @@ void AudioProcessor::processFile(
 
         auto *tag = f.tag();
 
+        logs += setTags(
+            tag,
+            basename,
+            title,
+            og_title,
+            album,
+            og_album,
+            artist,
+            og_artist,
+            genre,
+            og_genre,
+            title_flag
+        );
+        f.save();
+        /*
         if (!album.empty())
         {
             tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
@@ -522,6 +619,7 @@ void AudioProcessor::processFile(
         }
 
         f.save();
+        */
     }
     else if (extension == ".m4a")
     {
@@ -552,6 +650,21 @@ void AudioProcessor::processFile(
 
         logs += "\n";
 
+        logs += setTags(
+            tag,
+            basename,
+            title,
+            og_title,
+            album,
+            og_album,
+            artist,
+            og_artist,
+            genre,
+            og_genre,
+            title_flag
+        );
+        f.save();
+        /*
         if (!album.empty())
         {
             tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
@@ -602,6 +715,7 @@ void AudioProcessor::processFile(
         }
 
         f.save();
+        */
     }
     logs += "\n" + std::string(50, '-') + "\n\n";
     addToProcessLogs(logs);
@@ -609,3 +723,4 @@ void AudioProcessor::processFile(
     //std::cout << "processed " + file + " see " + copy << std::endl;
     return;
 };
+

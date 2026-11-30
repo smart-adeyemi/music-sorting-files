@@ -5,6 +5,7 @@
 #include <vector>
 #include "threadpool.h"
 #include "audioprocessor.h"
+#include "configfile.h"
 
 using namespace std;
 namespace fs = std::filesystem;
@@ -13,14 +14,16 @@ const vector<string> VALID = {".mp3", ".opus", ".m4a"};
 
 int main (int argc, char * argv[])
 {
+    ConfigFile config;
+    if (!config.load("config.txt"))
+        cout << "config file didn't load" << endl;
+
     AudioProcessor p;
     ThreadPool t;
     string logs,
     TARGET_DIR,
     COPY_DIR,
     OUTPUT_DIR,
-    ALBUM="Yo Kaze",
-    GENRE="Artcore",
     NORMALIZED_DIR;
 
     string tag;
@@ -35,7 +38,7 @@ int main (int argc, char * argv[])
         else if (tag == "-h" || tag == "-help")
         {
             cout << "Options: " << endl;
-            cout << "-d, --directory    Directory with Yo Kaze files";
+            cout << "-d, --directory    Directory with audio files";
             cout << "-h, --help         Shows help message" << endl;
             return 0;
         }
