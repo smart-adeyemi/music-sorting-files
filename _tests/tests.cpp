@@ -43,7 +43,7 @@ protected:
     }
 
     void TearDown() override {
-        //fs::remove_all(tmp_dir); // Clean up
+        fs::remove_all(tmp_dir); // Clean up
     }
 
     fs::path tmp_dir;
