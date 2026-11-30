@@ -43,7 +43,7 @@ protected:
     }
 
     void TearDown() override {
-        fs::remove_all(tmp_dir); // Clean up
+        //fs::remove_all(tmp_dir); // Clean up
     }
 
     fs::path tmp_dir;
@@ -52,13 +52,9 @@ protected:
 
 
 TEST_F(AudioProcessorTest, ProcessFileCopiesAndTags) {
-    // 1. Create a minimal valid mp3 file (or use an existing small sample file)
-    // Simplest approach: copy a small mp3 file from test resources
-    fs::path src_file = tmp_dir / "test.mp3";
-    // ... (actual project may need a test_data/test.mp3 with minimal valid ID3 header)
     
-    // If you don't have a real mp3, you can at least test copy behavior (processFile will fail when TagLib opens the file,
-    // but copy already completed - you can verify copy logic separately, or make processFile return a status)
+    fs::path src_file = tmp_dir / "test.mp3";
+    std::ofstream(src_file).put('x');
     
     AudioProcessor p;
     p.processFile(
@@ -76,16 +72,19 @@ TEST_F(AudioProcessorTest, ProcessFileCopiesAndTags) {
     EXPECT_TRUE(fs::exists(expected_output));
 
     // 4. Use TagLib to read the output file and verify tags
-    TagLib::FileRef f(expected_output.c_str());
-    EXPECT_EQ(f.tag()->title().toCString(), std::string("Test Title"));
-    EXPECT_EQ(f.tag()->artist().toCString(), std::string("Test Artist"));
+    if (fs::exists(expected_output))
+    {
+        TagLib::FileRef f(expected_output.c_str());
+        EXPECT_EQ(f.tag()->title().toCString(), std::string("Test Title"));
+        EXPECT_EQ(f.tag()->artist().toCString(), std::string("Test Artist"));
+    }
 }
 
 // CopyFilter
 TEST_F(AudioProcessorTest, CopyFilterHandlesDuplicates) {
     AudioProcessor p;
     fs::path file1 = tmp_dir / "song.mp3";
-    fs::path file2 = tmp_dir / "song_copy.mp3"; // Same basename, different filename
+    fs::path file2 = tmp_dir / "song.opus";
     std::ofstream(file1).put('x');
     std::ofstream(file2).put('x');
 
@@ -97,5 +96,5 @@ TEST_F(AudioProcessorTest, CopyFilterHandlesDuplicates) {
 
     // First goes to output, second goes to copy
     EXPECT_TRUE(fs::exists(out / "song.mp3"));
-    EXPECT_TRUE(fs::exists(copy / "song_copy.mp3"));
+    EXPECT_TRUE(fs::exists(copy / "song.opus"));
 }
