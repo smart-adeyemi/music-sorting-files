@@ -151,6 +151,7 @@ void AudioProcessor::YoKaze(
 
     processFile(
         file,
+        -1,
         album,
         artist,
         genre,
@@ -216,7 +217,8 @@ std::string setTags(
     std::string og_artist,
     std::string genre,
     std::string og_genre,
-    bool title_flag
+    bool title_flag,
+    int tracknumber
     )
 {
     std::string logs;
@@ -269,11 +271,21 @@ std::string setTags(
         logs += "stuck with title: " + og_title + "\n";
     }
 
+    if (tracknumber >= 0)
+    {
+        tag->setTrack(tracknumber);
+        logs += "set tracknumber: " + std::to_string(tracknumber) + "\n";
+    }
+    else{
+        logs += "No tracknumber set: " + std::to_string(tracknumber) + "\n";
+    }
+
     return logs;
 };
 
 void AudioProcessor::processFile(
         const std::string &file,
+        const int tracknumber,
         const std::string &album,
         const std::string &artist,
         const std::string &genre,
@@ -467,7 +479,8 @@ void AudioProcessor::processFile(
             og_artist,
             genre,
             og_genre,
-            title_flag
+            title_flag,
+            tracknumber
         );
         f.save();
     }
@@ -519,7 +532,8 @@ void AudioProcessor::processFile(
             og_artist,
             genre,
             og_genre,
-            title_flag
+            title_flag,
+            tracknumber
         );
         f.save();
     }
@@ -563,7 +577,8 @@ void AudioProcessor::processFile(
             og_artist,
             genre,
             og_genre,
-            title_flag
+            title_flag,
+            tracknumber
         );
         f.save();
     }

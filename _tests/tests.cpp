@@ -59,6 +59,7 @@ TEST_F(AudioProcessorTest, ProcessFileCopiesAndTags) {
     AudioProcessor p;
     p.processFile(
         src_file.string(),
+        -1,
         "Test Album",
         "Test Artist",
         "Test Genre",

@@ -20,6 +20,7 @@ class AudioProcessor{
 
         void processFile(
             const std::string &file,
+            const int tracknumber,
             const std::string &album,
             const std::string &artist,
             const std::string &genre,

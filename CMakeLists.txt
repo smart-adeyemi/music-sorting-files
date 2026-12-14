@@ -31,6 +31,9 @@ target_link_libraries(edit_music PRIVATE audio_lib)
 add_executable(yo_kaze yo_kaze.cpp)
 target_link_libraries(yo_kaze PRIVATE audio_lib)
 
+add_executable(releases releases.cpp)
+target_link_libraries(releases PRIVATE audio_lib)
+
 add_executable(tests _tests/tests.cpp)
 target_link_libraries(tests PRIVATE audio_lib GTest::gtest_main)
 
