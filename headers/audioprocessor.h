@@ -12,20 +12,20 @@ class AudioProcessor{
     public:
         int getCount(){ return count.load(); }
          void YoKaze(
-            std::string file,
-            std::string album,
-            std::string genre,
-            std::string output_folder
+            const std::string &file,
+            const std::string &album,
+            const std::string &genre,
+            const std::string &output_folder
         );
 
         void processFile(
-            std::string file,
-            std::string album,
-            std::string artist,
-            std::string genre,
-            std::string title,
+            const std::string &file,
+            const std::string &album,
+            const std::string &artist,
+            const std::string &genre,
+            const std::string &title,
             bool title_flag,
-            std::string output_path
+            const std::string &output_path
         );
        
         std::string getProcessLogs(){ return process_logs; };
@@ -41,9 +41,10 @@ class AudioProcessor{
             std::string end=""
         );
         void CopyFilter (
-            std::string file,
-            std::string output_dir,
-            std::string copy_dir);
+            const std::string &file,
+            const std::string &output_dir,
+            const std::string &copy_dir
+        );
 
 
     private:
@@ -56,13 +57,13 @@ class AudioProcessor{
             count++;
         };
 
-        void addToProcessLogs(std::string addition){
+        void addToProcessLogs(std::string &addition){
             process_logs_lock.lock();
             process_logs += addition;
             process_logs_lock.unlock();
         }
 
-        void addToYoKazeLogs(std::string addition){
+        void addToYoKazeLogs(std::string &addition){
             yo_kaze_logs_lock.lock();
             yo_kaze_logs += addition;
             yo_kaze_logs_lock.unlock();
@@ -71,9 +72,11 @@ class AudioProcessor{
 
         std::mutex exists_mutex;
         std::vector<std::string> names;
-        bool is_copy(std::string name);
-        void make_copy(std::string src,
-                std::string des);
+        bool is_copy(const std::string &name);
+        void make_copy(
+            const std::string &src,
+            const std::string &des
+        );
 };
 
 #endif

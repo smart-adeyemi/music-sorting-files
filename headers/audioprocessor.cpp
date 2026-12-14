@@ -30,7 +30,9 @@
 #include <vector>        
 #include "text_utils.h"
 
-bool AudioProcessor::is_copy(std::string name)
+const std::vector<std::string> VALID = {".mp3", ".opus", ".m4a"};
+
+bool AudioProcessor::is_copy(const std::string &name)
     {
         bool exists;
         exists_mutex.lock();
@@ -47,8 +49,8 @@ bool AudioProcessor::is_copy(std::string name)
     }
 
 void AudioProcessor::make_copy(
-    std::string src,
-    std::string des)
+    const std::string &src,
+    const std::string &des)
 {
     try 
     {
@@ -62,34 +64,38 @@ void AudioProcessor::make_copy(
 }
 
 void AudioProcessor::CopyFilter (
-        std::string file,
-        std::string output_dir,
-        std::string copy_dir)
+        const std::string &file,
+        const std::string &output_dir,
+        const std::string &copy_dir)
 {
     std::filesystem::path src_file(file);
     std::string extension = src_file.extension().string();
     std::string basename = src_file.stem().string();
     std::string filename = src_file.filename().string();
+    std::string output_file;
 
     if (is_copy(basename))
     {
-        make_copy(file, copy_dir + "/" + filename);
+        output_file = copy_dir + "/" + filename;
+        make_copy(file, output_dir);
         std::cout << "Found copy of " << basename << std::endl;
         return;
     }
 
-    make_copy(file, output_dir + "/" + filename);
+    output_file = output_dir + "/" + filename;
+    make_copy(file, output_file);
     std::cout << "Adding " << basename << std::endl;
     return;
 
 };
 
 
+
 void AudioProcessor::YoKaze(
-            std::string file,
-            std::string album,
-            std::string genre,
-            std::string output_path)
+            const std::string &file,
+            const std::string &album,
+            const std::string &genre,
+            const std::string &output_path)
 {
     std::filesystem::path src_file(file);
     std::string extension = src_file.extension().string();
@@ -267,13 +273,13 @@ std::string setTags(
 };
 
 void AudioProcessor::processFile(
-        std::string file,
-        std::string album,
-        std::string artist,
-        std::string genre,
-        std::string title,
+        const std::string &file,
+        const std::string &album,
+        const std::string &artist,
+        const std::string &genre,
+        const std::string &title,
         bool title_flag,
-        std::string output_folder
+        const std::string &output_folder
     )
 {
     std::string logs;
@@ -464,58 +470,6 @@ void AudioProcessor::processFile(
             title_flag
         );
         f.save();
-        /*
-        if (!album.empty())
-        {
-            tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
-            logs += "set album: " + album + "\n";
-        }
-        else
-        {
-            tag->setAlbum(TagLib::String(og_album, TagLib::String::UTF8));
-            logs += "stuck with album: " + og_album + "\n";
-        }
-
-        if (!artist.empty())
-        {
-            tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
-            logs += "set artist: " + artist + "\n";
-        }
-        else
-        {
-            tag->setArtist(TagLib::String(og_artist, TagLib::String::UTF8));
-            logs += "stuck with artist: " + og_artist + "\n";
-        }
-
-        if (!genre.empty())
-        {
-            tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
-            logs += "set genre: " + genre + "\n";
-        }
-        else
-        {
-            tag->setGenre(TagLib::String(og_genre, TagLib::String::UTF8));
-            logs += "stuck with genre: " + og_genre + "\n";
-        }
-        
-        if (!title.empty())
-        {
-            tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
-            logs += "set title: " + title + "\n";
-        }
-        else if (title_flag)
-        {
-            tag->setTitle(TagLib::String(basename, TagLib::String::UTF8));
-            logs += "set title: " + basename + "\n";
-        }
-        else
-        {
-            tag->setTitle(TagLib::String(og_title, TagLib::String::UTF8));
-            logs += "stuck with title: " + og_title + "\n";
-        }
-
-        f.save();
-        */
     }
     else if (extension == ".flac")
     {
@@ -568,58 +522,6 @@ void AudioProcessor::processFile(
             title_flag
         );
         f.save();
-        /*
-        if (!album.empty())
-        {
-            tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
-            logs += "set album: " + album + "\n";
-        }
-        else
-        {
-            tag->setAlbum(TagLib::String(og_album, TagLib::String::UTF8));
-            logs += "stuck with album: " + og_album + "\n";
-        }
-
-        if (!artist.empty())
-        {
-            tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
-            logs += "set artist: " + artist + "\n";
-        }
-        else
-        {
-            tag->setArtist(TagLib::String(og_artist, TagLib::String::UTF8));
-            logs += "stuck with artist: " + og_artist + "\n";
-        }
-
-        if (!genre.empty())
-        {
-            tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
-            logs += "set genre: " + genre + "\n";
-        }
-        else
-        {
-            tag->setGenre(TagLib::String(og_genre, TagLib::String::UTF8));
-            logs += "stuck with genre: " + og_genre + "\n";
-        }
-        
-        if (!title.empty())
-        {
-            tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
-            logs += "set title: " + title + "\n";
-        }
-        else if (title_flag)
-        {
-            tag->setTitle(TagLib::String(basename, TagLib::String::UTF8));
-            logs += "set title: " + basename + "\n";
-        }
-        else
-        {
-            tag->setTitle(TagLib::String(og_title, TagLib::String::UTF8));
-            logs += "stuck with title: " + og_title + "\n";
-        }
-
-        f.save();
-        */
     }
     else if (extension == ".m4a")
     {
@@ -664,58 +566,6 @@ void AudioProcessor::processFile(
             title_flag
         );
         f.save();
-        /*
-        if (!album.empty())
-        {
-            tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
-            logs += "set album: " + album + "\n";
-        }
-        else
-        {
-            tag->setAlbum(TagLib::String(og_album, TagLib::String::UTF8));
-            logs += "stuck with album: " + og_album + "\n";
-        }
-
-        if (!artist.empty())
-        {
-            tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
-            logs += "set artist: " + artist + "\n";
-        }
-        else
-        {
-            tag->setArtist(TagLib::String(og_artist, TagLib::String::UTF8));
-            logs += "stuck with artist: " + og_artist + "\n";
-        }
-
-        if (!genre.empty())
-        {
-            tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
-            logs += "set genre: " + genre + "\n";
-        }
-        else
-        {
-            tag->setGenre(TagLib::String(og_genre, TagLib::String::UTF8));
-            logs += "stuck with genre: " + og_genre + "\n";
-        }
-        
-        if (!title.empty())
-        {
-            tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
-            logs += "set title: " + title + "\n";
-        }
-        else if (title_flag)
-        {
-            tag->setTitle(TagLib::String(basename, TagLib::String::UTF8));
-            logs += "set title: " + basename + "\n";
-        }
-        else
-        {
-            tag->setTitle(TagLib::String(og_title, TagLib::String::UTF8));
-            logs += "stuck with title: " + og_title + "\n";
-        }
-
-        f.save();
-        */
     }
     logs += "\n" + std::string(50, '-') + "\n\n";
     addToProcessLogs(logs);
