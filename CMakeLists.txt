@@ -21,6 +21,7 @@ add_library(audio_lib STATIC
     "${LIB_DIR}/threadpool.cpp"
     "${LIB_DIR}/text_utils.cpp"
     "${LIB_DIR}/configfile.cpp"
+    "${LIB_DIR}/file_management.cpp"
 )
 target_include_directories(audio_lib PUBLIC "${LIB_DIR}")
 target_link_libraries(audio_lib PUBLIC TagLib::tag)  #Public because tests also need TagLib
@@ -33,6 +34,9 @@ target_link_libraries(yo_kaze PRIVATE audio_lib)
 
 add_executable(releases releases.cpp)
 target_link_libraries(releases PRIVATE audio_lib)
+
+add_executable(cleanname cleanname.cpp)
+target_link_libraries(cleanname PRIVATE audio_lib)
 
 add_executable(tests _tests/tests.cpp)
 target_link_libraries(tests PRIVATE audio_lib GTest::gtest_main)

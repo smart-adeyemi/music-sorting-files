@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "audioprocessor.h"
 #include "text_utils.h"
+#include "file_management.h"
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
@@ -28,6 +29,39 @@ TEST(EncodingTest, GbkToUtf8Chinese) {
     std::string utf8 = gbkToUtf8(gbk_bytes);
     // UTF-8 for "中" is 0xE4 0xB8 0xAD
     EXPECT_EQ(utf8, "\xE4\xB8\xAD");
+}
+
+TEST(CiFindTest, CifindMismatch) {
+    std::string word = "word";
+    std::string word2 = "word2";
+
+    EXPECT_EQ(ci_find_substr(word, word2), 0);
+}
+
+TEST(CiFindTest, CifindMatch) {
+    std::string word = "word";
+    std::string word_up = "WORD";
+    std::string word_mix = "WoRd";
+
+    EXPECT_EQ(ci_find_substr(word, word_up), 1);
+    EXPECT_EQ(ci_find_substr(word_up, word_mix), 1);
+    EXPECT_EQ(ci_find_substr(word, word_mix), 1);
+}
+
+TEST(Remove, removeStr) {
+    std::string str = "some word";
+    std::string some = "some";
+    std::string word = " word";
+
+    EXPECT_EQ(remove_str(str, some), " word");
+    EXPECT_EQ(remove_str(str, word), "some");
+}
+
+TEST(Remove, noRemoveStr) {
+    std::string str = "some word";
+    std::string substr = "apple";
+
+    EXPECT_EQ(remove_str(str, substr), str);
 }
 
 
@@ -98,4 +132,36 @@ TEST_F(AudioProcessorTest, CopyFilterHandlesDuplicates) {
     // First goes to output, second goes to copy
     EXPECT_TRUE(fs::exists(out / "song.mp3"));
     EXPECT_TRUE(fs::exists(copy / "song.opus"));
+}
+
+class FilenameTest : public ::testing::Test {
+protected:
+    fs::path tmp_dir;
+    
+    void SetUp() override {
+        tmp_dir = fs::temp_directory_path() / "filename_test";
+        fs::create_directories(tmp_dir);
+    }
+
+    void TearDown() override {
+        fs::remove_all(tmp_dir);
+    }
+};
+
+TEST_F(FilenameTest, MakeEdit) {
+    std::vector<fs::path> src_files(5, "");
+    std::vector<std::string> names(5, "");
+    std::vector<std::string> remove = {"random_", "text_"};
+    //fs::path src_file = tmp_dir / "radnom_text_1.txt";
+    for (int i = 0; i < 5; i++)
+    {
+        names[i]= "radnom_text_" + std::to_string(i) + ".txt";
+        src_files[i] = tmp_dir / names[i];
+        std::ofstream(src_files[i]).put('x');
+    }
+    for (int i = 0; i < 5; i++)
+    {
+        EXPECT_EQ(cleanName(remove, src_files[i], tmp_dir), true);
+    }
+    
 }

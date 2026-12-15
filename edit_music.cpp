@@ -142,7 +142,8 @@ int main(int argc, char *argv[]){
         string output_folder = ALBUM.empty() ? "_output" : ALBUM;
         t.enqueue([i, &p, &entries, &ALBUM, &ARTIST, &GENRE, &TITLE_FLAG, output_folder] {
             p.processFile(
-                entries[i].path().string(), 
+                entries[i].path().string(),
+                -1,
                 ALBUM, 
                 ARTIST, 
                 GENRE,
