@@ -2,9 +2,12 @@
 #include "audioprocessor.h"
 #include "text_utils.h"
 #include "file_management.h"
+#include "logfile.h"
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
+#include <istream>
+#include <iostream>
 #include <taglib/fileref.h>
 
 namespace fs = std::filesystem;
@@ -151,17 +154,94 @@ protected:
 TEST_F(FilenameTest, MakeEdit) {
     std::vector<fs::path> src_files(5, "");
     std::vector<std::string> names(5, "");
+    std::vector<std::string> clean_names(5, "");
     std::vector<std::string> remove = {"random_", "text_"};
     //fs::path src_file = tmp_dir / "radnom_text_1.txt";
     for (int i = 0; i < 5; i++)
     {
         names[i]= "radnom_text_" + std::to_string(i) + ".txt";
+        clean_names[i] = std::to_string(i) + ".txt";
         src_files[i] = tmp_dir / names[i];
         std::ofstream(src_files[i]).put('x');
     }
     for (int i = 0; i < 5; i++)
     {
         EXPECT_EQ(cleanName(remove, src_files[i], tmp_dir), true);
+        EXPECT_EQ(std::filesystem::exists(tmp_dir / clean_names[i]), true);
     }
     
+}
+
+class LogFileTest : public ::testing::Test {
+protected:
+    fs::path tmp_dir;
+    
+    void SetUp() override {
+        tmp_dir = fs::temp_directory_path() / "logfile_test";
+        fs::create_directories(tmp_dir);
+    }
+
+    void TearDown() override {
+        fs::remove_all(tmp_dir);
+    }
+};
+
+TEST_F(LogFileTest, AppendLogs)
+{
+    LogFile log_file(tmp_dir / "logs.txt");
+    EXPECT_EQ(std::filesystem::exists(tmp_dir / "logs.txt"), true);
+    std::vector<std::string> appends(4, "");
+    appends[0] = "Mankind knew that they cannot change society";
+    appends[1] = "So instead of reflecting on themselves, they blamed the Beasts";
+    appends[2] = "Heaven or Hell";
+    appends[3] = "Duel 1, Lets Rock!";
+    for (int i = 0; i < appends.size(); i++)
+        log_file.addLogs(appends[i]);
+    std::string line;
+    std::ifstream file(tmp_dir / "logs.txt");
+    
+    int i = 0;
+    while(getline(file, line))
+    {
+        EXPECT_EQ(line, appends[i]);
+        i++;
+    }
+}
+
+TEST_F(LogFileTest, NoNewline)
+{
+    LogFile log_file(tmp_dir / "logs.txt");
+    std::string line1 = "You're not even good enough to be my fake";
+    std::string line2 = "I'll make you eat those words!";
+    log_file.addLogs(line1, false);
+    log_file.addLogs(line2);
+
+    std::ifstream file(tmp_dir / "logs.txt");
+    std::string line;
+    while (getline(file, line))
+    {
+        EXPECT_EQ(line, line1 + line2);
+    }
+}
+
+TEST_F(LogFileTest, Clear)
+{
+    LogFile log_file(tmp_dir / "logs.txt");
+    std::string line1 = "Catch me if you can";
+    log_file.addLogs(line1);
+    log_file.clear();
+    std::ifstream file(tmp_dir / "logs.txt");
+    std::string line;
+    getline(file, line);
+    EXPECT_NE(line, line1);
+    EXPECT_EQ(line, "");
+}
+
+TEST_F(LogFileTest, delete)
+{
+    LogFile log_file(tmp_dir / "logs.txt");
+    std::string line1 = "Windows";
+    log_file.addLogs(line1);
+    log_file.delete_file();
+    EXPECT_EQ(fs::exists(tmp_dir / "logs.txt"), false);
 }

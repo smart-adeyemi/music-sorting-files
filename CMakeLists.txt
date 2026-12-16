@@ -22,6 +22,7 @@ add_library(audio_lib STATIC
     "${LIB_DIR}/text_utils.cpp"
     "${LIB_DIR}/configfile.cpp"
     "${LIB_DIR}/file_management.cpp"
+    "${LIB_DIR}/logfile.cpp"
 )
 target_include_directories(audio_lib PUBLIC "${LIB_DIR}")
 target_link_libraries(audio_lib PUBLIC TagLib::tag)  #Public because tests also need TagLib
