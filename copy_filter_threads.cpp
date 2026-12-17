@@ -6,22 +6,25 @@
 #include "threadpool.h"
 #include "audioprocessor.h"
 #include "configfile.h"
+#include "logfile.h"
 
 using namespace std;
 namespace fs = std::filesystem;
 const vector<string> VALID = {".mp3", ".opus", ".m4a"};
+const fs::path FILE_PATH = fs::absolute(__FILE__);
 
 
 int main (int argc, char * argv[])
 {
     ConfigFile config;
-    if (!config.load("config.txt"))
-        cout << "config file didn't load" << endl;
+    if (!config.load("configs/copy_filter_config.txt"))
+        cout << "Config file didn't load" << endl;
 
     AudioProcessor p;
     ThreadPool t;
-    string logs,
-    TARGET_DIR,
+    LogFile logs(FILE_PATH.parent_path() / "logs" / "copy_filter_logs.txt");
+    p.addLogFile(&logs);
+    string TARGET_DIR,
     COPY_DIR,
     OUTPUT_DIR,
     NORMALIZED_DIR;
@@ -68,22 +71,22 @@ int main (int argc, char * argv[])
         if (fs::exists(OUTPUT_DIR)) 
         {
             cout << "Removing existing output directory: " << OUTPUT_DIR << endl;
-            logs += "Removing existing output directory: " + OUTPUT_DIR + "\n";
+            logs.addLogs("Removing existing output directory: " + OUTPUT_DIR);
             fs::remove_all(OUTPUT_DIR);
         }
         fs::create_directories(OUTPUT_DIR);
         cout << "Created output directory: " << OUTPUT_DIR << endl;
-        logs += "Created output directory: " + OUTPUT_DIR + "\n";
+        logs.addLogs("Created output directory: " + OUTPUT_DIR);
 
         if (fs::exists(COPY_DIR)) 
         {
             cout << "Removing existing copy directory: " << COPY_DIR << endl;
-            logs += "Removing existing copy directory: " + COPY_DIR + "\n";
+            logs.addLogs("Removing existing copy directory: " + COPY_DIR);
             fs::remove_all(COPY_DIR);
         }
         fs::create_directories(COPY_DIR);
         cout << "Created copy directory: " << COPY_DIR << endl;
-        logs += "Created copy directory: " + COPY_DIR + "\n";
+        logs.addLogs("Created copy directory: " + COPY_DIR);
     } 
     catch (const fs::filesystem_error& e) 
     {
@@ -99,7 +102,7 @@ int main (int argc, char * argv[])
     }
 
     cout << "Found " << entries.size() << " files to process" << endl;
-    logs += "Found " + to_string(entries.size()) + " files to process" + "\n";
+    logs.addLogs("Found " + to_string(entries.size()) + " files to process");
 
     for (size_t i = 0; i < entries.size(); ++i) {
         t.enqueue([i, &p, &entries, &OUTPUT_DIR, &COPY_DIR] {
@@ -114,11 +117,8 @@ int main (int argc, char * argv[])
     cout << "Waiting for all tasks to complete..." << endl;
     t.wait();
 
-    string end_logs;
-    end_logs += "=== COMPLETED ===\n";
-    end_logs += " - Output in: " + OUTPUT_DIR + "\n";
+    logs.addLogs(" - Output in: " + OUTPUT_DIR);
 
-    cout << end_logs << endl;
     return 0;
 
 }

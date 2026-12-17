@@ -2,29 +2,32 @@
 #include "audioprocessor.h"
 #include "threadpool.h"
 #include "configfile.h"
+#include "logfile.h"
 #include <algorithm>
 
 using namespace std;
 namespace fs = std::filesystem;
 const vector<string> VALID = {".mp3", ".opus", ".m4a"};
-const string FILE_PATH = fs::absolute(__FILE__).string();
+const fs::path FILE_PATH = fs::absolute(__FILE__);
+const fs::path LOGS_PATH = FILE_PATH.parent_path() / "logs" / "edit_music_logs.txt";
 
 int main(int argc, char *argv[]){
     ConfigFile configFile;
-    if (!configFile.load("config.txt"))
-        cout << "file didn't load" << endl;
+    if (!configFile.load("configs/edit_music_config.txt"))
+        cout << "Config file didn't load" << endl;
 
     AudioProcessor p;
     ThreadPool t;
-    string logs,
-    TARGET_DIR,
+    LogFile logs(LOGS_PATH);
+    p.addLogFile(&logs);
+    string TARGET_DIR,
     ALBUM,
     ARTIST,
     GENRE,
     NORMALIZED_DIR,
     DEFAULT_DIR=configFile.get("default_dir");
 
-    bool TITLE_FLAG = false;
+    bool TITLE_FLAG = configFile.getInt("title_flag");
 
     for (int i = 1; i < argc; i++){
         string tag = argv[i];
@@ -79,13 +82,13 @@ int main(int argc, char *argv[]){
         }
     }
 
-    logs += "target_dir is: " + TARGET_DIR + "\n";
+    logs.addLogs("target_dir is: " + TARGET_DIR);
 
     // Determine target directory
     if (TARGET_DIR.empty() || !fs::is_directory(TARGET_DIR)){
         if (fs::is_directory(DEFAULT_DIR)){
             cout << "Using default directory: " << DEFAULT_DIR << endl;
-            logs += "Using default directory: " + DEFAULT_DIR + "\n";
+            logs.addLogs("Using default directory: " + DEFAULT_DIR);
             ALBUM = "_Singletons";
             NORMALIZED_DIR = fs::canonical(DEFAULT_DIR);
         }
@@ -103,7 +106,7 @@ int main(int argc, char *argv[]){
         ALBUM = "_Singletons";
 
     cout << "Using directory: " << NORMALIZED_DIR << endl;
-    logs += "Using directory: " + NORMALIZED_DIR + "\n";
+    logs.addLogs("Using directory: " + NORMALIZED_DIR);
 
     fs::current_path(NORMALIZED_DIR);
 
@@ -117,12 +120,12 @@ int main(int argc, char *argv[]){
     try {
         if (fs::exists(OUTPUT_PATH)) {
             cout << "Removing existing output directory: " << OUTPUT_PATH << endl;
-            logs += "Removing existing output directory: " + OUTPUT_PATH + "\n";
+            logs.addLogs("Removing existing output directory: " + OUTPUT_PATH);
             fs::remove_all(OUTPUT_PATH);
         }
         fs::create_directories(OUTPUT_PATH);
         cout << "Created output directory: " << OUTPUT_PATH << endl;
-        logs += "Created output directory: " + OUTPUT_PATH + "\n";
+        logs.addLogs("Created output directory: " + OUTPUT_PATH);
     } catch (const fs::filesystem_error& e) {
         cerr << "Filesystem error: " << e.what() << endl;
         return 1;
@@ -136,7 +139,7 @@ int main(int argc, char *argv[]){
     }
 
     cout << "Found " << entries.size() << " files to process" << endl;
-    logs += "Found " + to_string(entries.size()) + " files to process" + "\n";
+    logs.addLogs("Found " + to_string(entries.size()) + " files to process");
 
     for (size_t i = 0; i < entries.size(); ++i) {
         string output_folder = ALBUM.empty() ? "_output" : ALBUM;
@@ -157,12 +160,11 @@ int main(int argc, char *argv[]){
     cout << "Waiting for all tasks to complete..." << endl;
     t.wait();
 
-    string end_logs;
-    end_logs += "=== COMPLETED ===\n";
-    end_logs += " - Processed: " + to_string(p.getCount()) + " files\n";
-    end_logs += " - Output in: " + OUTPUT_PATH + "\n";
+    cout << " - Processed: " + to_string(p.getCount()) << endl;
+    cout << " - Output in: " + OUTPUT_PATH << endl;
 
-    cout << end_logs << endl;
-    p.makeLogFile(NORMALIZED_DIR);
+    logs.addLogs(" - Processed: " + to_string(p.getCount()));
+    logs.addLogs(" - Output in: " + OUTPUT_PATH);
+
     return 0;
 }

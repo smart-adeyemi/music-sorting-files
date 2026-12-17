@@ -28,3 +28,11 @@ std::string ConfigFile::get(const std::string& key)
         return "";
     return configs.at(key);
 }
+
+int ConfigFile::getInt(const std::string& key)
+{
+    auto it = configs.find(key);
+    if (it == configs.end())
+        return 0;
+    return stoi(configs.at(key));
+}

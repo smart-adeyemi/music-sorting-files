@@ -9,15 +9,12 @@
 
 class LogFile{
     public:
-        LogFile(const std::filesystem::path &name) {
-            location = name;
-            std::ofstream log_file(name);
-            log_file.clear();
-            log_file.close();
-        };
+        LogFile();
+        LogFile(const std::filesystem::path &name);
         void addLogs(const std::string &log, bool newline = true);
         void clear();
         void delete_file();
+        void setLocation(const std::filesystem::path &name);
         
     private:
         std::filesystem::path location;

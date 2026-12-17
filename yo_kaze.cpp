@@ -1,6 +1,7 @@
 #include <iostream>
 #include "threadpool.h"
 #include "audioprocessor.h"
+#include "logfile.h"
 #include <string>
 #include <filesystem>
 #include <algorithm>
@@ -10,13 +11,15 @@
 using namespace std;
 namespace fs = std::filesystem;
 const vector<string> VALID = {".mp3", ".opus", ".m4a"};
+const fs::path FILE_PATH = fs::absolute(__FILE__);
 
 int main (int argc, char * argv[])
 {
     AudioProcessor p;
     ThreadPool t;
-    string logs,
-    TARGET_DIR,
+    LogFile logs(FILE_PATH.parent_path() / "logs" / "yo_kaze_logs.txt");
+    p.addLogFile(&logs);
+    string TARGET_DIR,
     COPY_DIR,
     OUTPUT_DIR,
     ALBUM="Yo Kaze",
@@ -65,22 +68,22 @@ int main (int argc, char * argv[])
         if (fs::exists(OUTPUT_DIR)) 
         {
             cout << "Removing existing output directory: " << OUTPUT_DIR << endl;
-            logs += "Removing existing output directory: " + OUTPUT_DIR + "\n";
+            logs.addLogs("Removing existing output directory: " + OUTPUT_DIR);
             fs::remove_all(OUTPUT_DIR);
         }
         fs::create_directories(OUTPUT_DIR);
         cout << "Created output directory: " << OUTPUT_DIR << endl;
-        logs += "Created output directory: " + OUTPUT_DIR + "\n";
+        logs.addLogs("Created output directory: " + OUTPUT_DIR);
 
         if (fs::exists(COPY_DIR)) 
         {
             cout << "Removing existing copy directory: " << COPY_DIR << endl;
-            logs += "Removing existing copy directory: " + COPY_DIR + "\n";
+            logs.addLogs("Removing existing copy directory: " + COPY_DIR);
             fs::remove_all(COPY_DIR);
         }
         fs::create_directories(COPY_DIR);
         cout << "Created copy directory: " << COPY_DIR << endl;
-        logs += "Created copy directory: " + COPY_DIR + "\n";
+        logs.addLogs("Created copy directory: " + COPY_DIR);
     } 
     catch (const fs::filesystem_error& e) 
     {
@@ -96,7 +99,7 @@ int main (int argc, char * argv[])
     }
 
     cout << "Found " << entries.size() << " files to process" << endl;
-    logs += "Found " + to_string(entries.size()) + " files to process" + "\n";
+    logs.addLogs("Found " + to_string(entries.size()) + " files to process");
 
     
     for (size_t i = 0; i < entries.size(); ++i) {
@@ -113,14 +116,12 @@ int main (int argc, char * argv[])
     cout << "Waiting for all tasks to complete..." << endl;
     t.wait();
 
-    string end_logs;
-    end_logs += "=== COMPLETED ===\n";
-    end_logs += " - Processed: " + to_string(p.getCount()) + " files\n";
-    end_logs += " - Output in: " + OUTPUT_DIR + "\n";
 
-    cout << end_logs << endl;
-    p.makeLogFile(NORMALIZED_DIR, logs, end_logs);
-    p.makeYoKazeLogFile(NORMALIZED_DIR, logs, end_logs);
+    logs.addLogs(" - Processed: " + to_string(p.getCount()));
+    logs.addLogs(" - Output in: " + OUTPUT_DIR);
+
+    //p.makeLogFile(NORMALIZED_DIR, logs, end_logs);
+    //p.makeYoKazeLogFile(NORMALIZED_DIR, logs, end_logs);
     return 0;
     
 

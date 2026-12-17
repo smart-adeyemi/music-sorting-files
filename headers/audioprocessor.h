@@ -6,11 +6,12 @@
 #include <string>
 #include <filesystem>
 #include <vector>
-#include <atomic>
+#include "logfile.h"
 
 class AudioProcessor{
     public:
-        int getCount(){ return count.load(); }
+        AudioProcessor(){};
+        int getCount(){ return count.load(); };
          void YoKaze(
             const std::string &file,
             const std::string &album,
@@ -30,7 +31,8 @@ class AudioProcessor{
         );
        
         std::string getProcessLogs(){ return process_logs; };
-        std::string getYoKazeLogs(){ return yo_kaze_logs; }
+        std::string getYoKazeLogs(){ return yo_kaze_logs; };
+
         void makeLogFile(
             std::string dir_location="",
             std::string start="",
@@ -41,11 +43,19 @@ class AudioProcessor{
             std::string start="",
             std::string end=""
         );
+        
         void CopyFilter (
             const std::string &file,
             const std::string &output_dir,
             const std::string &copy_dir
         );
+
+        void addLogFile(LogFile * file){
+            log_file = file;
+        };
+        void addLogFile(const std::string &log){
+            log_file->addLogs(log);
+        };
 
 
     private:
@@ -53,6 +63,7 @@ class AudioProcessor{
         std::mutex cout_mutex;
         std::mutex process_logs_lock, yo_kaze_logs_lock;
         std::string process_logs, yo_kaze_logs;
+        LogFile * log_file;
 
         void incrementCount(){
             count++;
