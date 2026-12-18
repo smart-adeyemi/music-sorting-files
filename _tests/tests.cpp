@@ -132,7 +132,7 @@ protected:
     }
 
     void TearDown() override {
-        //fs::remove_all(tmp_dir);
+        fs::remove_all(tmp_dir);
     }
 };
 
