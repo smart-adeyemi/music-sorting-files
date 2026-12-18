@@ -3,7 +3,6 @@
 #include "text_utils.h"
 #include "file_management.h"
 #include "logfile.h"
-#include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
 #include <istream>
@@ -137,6 +136,19 @@ TEST_F(AudioProcessorTest, CopyFilterHandlesDuplicates) {
     EXPECT_TRUE(fs::exists(copy / "song.opus"));
 }
 
+TEST_F(AudioProcessorTest, HasLogFile) {
+    AudioProcessor p;
+    LogFile log_file(tmp_dir / "logs.txt");
+    p.addLogFile(&log_file);
+    std::string log = "processor log";
+    p.addLog(log);
+    std::string line;
+    std::ifstream file(log_file.getLocation());
+    getline(file, line);
+    EXPECT_EQ(line, log);
+    file.close();
+}
+
 class FilenameTest : public ::testing::Test {
 protected:
     fs::path tmp_dir;
@@ -206,6 +218,7 @@ TEST_F(LogFileTest, AppendLogs)
         EXPECT_EQ(line, appends[i]);
         i++;
     }
+    file.close();
 }
 
 TEST_F(LogFileTest, NoNewline)
@@ -222,6 +235,7 @@ TEST_F(LogFileTest, NoNewline)
     {
         EXPECT_EQ(line, line1 + line2);
     }
+    file.close();
 }
 
 TEST_F(LogFileTest, Clear)
@@ -235,6 +249,7 @@ TEST_F(LogFileTest, Clear)
     getline(file, line);
     EXPECT_NE(line, line1);
     EXPECT_EQ(line, "");
+    file.close();
 }
 
 TEST_F(LogFileTest, delete)

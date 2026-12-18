@@ -15,6 +15,7 @@ class LogFile{
         void clear();
         void delete_file();
         void setLocation(const std::filesystem::path &name);
+        std::filesystem::path getLocation();
         
     private:
         std::filesystem::path location;

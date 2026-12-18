@@ -54,7 +54,7 @@ std::vector<std::string> split(std::string s, const std::string& delimiter) {
 
 // Convert GBK bytes to UTF-8. Falls back to input on failure.
 std::string gbkToUtf8(const std::string& input) {
-    iconv_t cd = iconv_open("UTF-8", "GBK");  //conversion descriptor
+    iconv_t cd = iconv_open("UTF-8", "GB18030");  //conversion descriptor
     if (cd == (iconv_t)-1) {
         //std::cerr << "iconv_open failed: " << strerror(errno) << " " << input << std::endl;
         return input;
@@ -72,7 +72,7 @@ std::string gbkToUtf8(const std::string& input) {
 
     size_t result = iconv(cd, &inPtr, &inBytesLeft, &outPtr, &outBytesLeft);
     if (result == (size_t)-1) {
-        std::cerr << "iconv failed: " << strerror(errno) << std::endl;
+        //std::cerr << "iconv failed: " << strerror(errno) << std::endl;
         iconv_close(cd);
         return input;
     }

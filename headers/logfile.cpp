@@ -61,3 +61,8 @@ void LogFile::setLocation(const std::filesystem::path &name)
     log_file.clear();
     log_file.close();
 }
+
+std::filesystem::path LogFile::getLocation()
+{
+    return location;
+}

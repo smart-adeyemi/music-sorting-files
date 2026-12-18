@@ -1,0 +1,83 @@
+target_dir is: 
+Using default directory: /home/smart/Music/_Music Downloads/_singletons/
+Using directory: /home/smart/Music/_Music Downloads/_singletons
+Removing existing output directory: /home/smart/Music/_Music Downloads/_singletons/_Singletons/
+Created output directory: /home/smart/Music/_Music Downloads/_singletons/_Singletons/
+Found 5 files to process
+/home/smart/Music/_Music Downloads/_singletons/Artcore ｜ Jun0(결정체) - BLANK.mp3
+
+og_album: 
+og_artist: Yo Kaze
+og_genre: Music
+og_title: Artcore | Jun0(결정체) - BLANK
+
+set album: _Singletons
+stuck with artist: Yo Kaze
+stuck with genre: Music
+set title: Artcore ｜ Jun0(결정체) - BLANK
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/_singletons/Just ditch the cause.mp3
+
+og_album: Just ditch the cause
+og_artist: NAOKI, Arc System Works
+og_genre: Music
+og_title: Just ditch the cause
+
+set album: _Singletons
+stuck with artist: NAOKI, Arc System Works
+stuck with genre: Music
+set title: Just ditch the cause
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/_singletons/Be Mine For Christmas.mp3
+
+og_album: What Christmas Means
+og_artist: Kem, Ledisi
+og_genre: Music
+og_title: Be Mine For Christmas
+
+set album: _Singletons
+stuck with artist: Kem, Ledisi
+stuck with genre: Music
+set title: Be Mine For Christmas
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/_singletons/Rebellion III.mp3
+
+og_album: Rebellion III
+og_artist: NAOKI, Arc System Works
+og_genre: Music
+og_title: Rebellion III
+
+set album: _Singletons
+stuck with artist: NAOKI, Arc System Works
+stuck with genre: Music
+set title: Rebellion III
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/_singletons/Sotsugyou Memories Sayonara Anata.mp3
+
+og_album: Sotsugyou Memories - Sayonara,Anata.
+og_artist: Miku Sawai
+og_genre: Music
+og_title: Sotsugyou Memories Sayonara Anata
+
+set album: _Singletons
+stuck with artist: Miku Sawai
+stuck with genre: Music
+set title: Sotsugyou Memories Sayonara Anata
+No tracknumber set: -1
+
+--------------------------------------------------
+
+ - Processed: 5
+ - Output in: /home/smart/Music/_Music Downloads/_singletons/_Singletons/

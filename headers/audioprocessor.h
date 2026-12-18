@@ -53,8 +53,10 @@ class AudioProcessor{
         void addLogFile(LogFile * file){
             log_file = file;
         };
-        void addLogFile(const std::string &log){
-            log_file->addLogs(log);
+        void addLog(
+            const std::string &log,
+            bool newline = true){
+            log_file->addLogs(log, newline);
         };
 
 

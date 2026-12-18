@@ -106,7 +106,7 @@ void AudioProcessor::YoKaze(
     copy_dir = src_file.parent_path().string() + "/_copies";
     bool copy;
 
-    log_file->addLogs(file + "\n");
+    logs += file + "\n\n";
 
     std::regex hyphon{R"(-+)"};
     std::regex artcore{R"(^Artcore ｜ )"}; 
@@ -140,12 +140,13 @@ void AudioProcessor::YoKaze(
     }
 
     std::string is_copy = copy ? "True\n" : "False\n";
-    log_file->addLogs("Title: " + title);
-    log_file->addLogs("Artist: " + artist);
-    log_file->addLogs("Copy: " + is_copy);
-    log_file->addLogs("Location: " + output_folder);
-    log_file->addLogs("\n" + std::string(50, '-') + "\n");
+    logs += "Title: " + title + "\n";
+    logs += "Artist: " + artist + "\n";
+    logs += "Copy: " + is_copy + "\n";
+    logs += "Location: " + output_folder + "\n";
+    logs += "\n" + std::string(50, '-') + "\n";
 
+    log_file->addLogs(logs);
     addToYoKazeLogs(logs);
 
     processFile(
@@ -205,9 +206,10 @@ void AudioProcessor::makeYoKazeLogFile(
     LogFile.close();
 }
 
-void setTags(
+template <typename T>
+std::string setTags(
     LogFile * log_file,
-    auto * tag,
+    T * tag,
     std::string basename,
     std::string title,
     std::string og_title,
@@ -225,61 +227,61 @@ void setTags(
     if (!album.empty())
     {
         tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
-        log_file->addLogs("set album: " + album);
+        logs += "set album: " + album + "\n";
     }
     else
     {
         tag->setAlbum(TagLib::String(og_album, TagLib::String::UTF8));
-        log_file->addLogs("stuck with album: " + og_album);
+        logs += "stuck with album: " + og_album + "\n";
     }
 
     if (!artist.empty())
     {
         tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
-        log_file->addLogs("set artist: " + artist);
+        logs += "set artist: " + artist +"\n";
     }
     else
     {
         tag->setArtist(TagLib::String(og_artist, TagLib::String::UTF8));
-        log_file->addLogs("stuck with artist: " + og_artist);
+        logs += "stuck with artist: " + og_artist + "\n";
     }
 
     if (!genre.empty())
     {
         tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
-        log_file->addLogs("set genre: " + genre);
+        logs += "set genre: " + genre + "\n";
     }
     else
     {
         tag->setGenre(TagLib::String(og_genre, TagLib::String::UTF8));
-        log_file->addLogs("stuck with genre: " + og_genre);
+        logs += "stuck with genre: " + og_genre + "\n";
     }
     
     if (!title.empty())
     {
         tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
-        log_file->addLogs("set title: " + title);
+        logs += "set title: " + title + "\n";
     }
     else if (title_flag)
     {
         tag->setTitle(TagLib::String(basename, TagLib::String::UTF8));
-        log_file->addLogs("set title: " + basename);
+        logs += "set title: " + basename + "\n";
     }
     else
     {
         tag->setTitle(TagLib::String(og_title, TagLib::String::UTF8));
-        log_file->addLogs("stuck with title: " + og_title);
+        logs += "stuck with title: " + og_title + "\n";
     }
 
     if (tracknumber >= 0)
     {
         tag->setTrack(tracknumber);
-        log_file->addLogs("set tracknumber: " + std::to_string(tracknumber));
+        logs += "set tracknumber: " + std::to_string(tracknumber) + "\n";
     }
     else{
-        log_file->addLogs("No tracknumber set: " + std::to_string(tracknumber));
+        logs += "No tracknumber set: " + std::to_string(tracknumber) + "\n";
     }
-
+    return logs;
 };
 
 void AudioProcessor::processFile(
@@ -300,7 +302,7 @@ void AudioProcessor::processFile(
     std::string extension = src_file.extension().string();
     std::string basename = src_file.stem().string();
 
-    log_file->addLogs(file + "\n");
+    logs += file + "\n\n";
 
     std::string og_album, og_artist, og_genre, og_title;
 
@@ -364,65 +366,29 @@ void AudioProcessor::processFile(
         }
 
         // Helper: extract raw ID3v2 frame bytes and transcode GBK -> UTF-8 if needed.
-        auto getRawTagString = [](TagLib::ID3v2::Tag* t, const char* frameId) -> std::string {
-            /*frameListMap() is a std::map<std::string, FrameList>. 
-            TIT2 = title, 
-            TALB = album, 
-            TPE1 = artist, 
-            TCON = genre
-            */
-            auto frames = t->frameListMap()[frameId];
-            if (frames.isEmpty()) return "";
+        auto getTagString = [](TagLib::ID3v2::Tag* t, const char* frameId) -> std::string {
+            const auto& map = t->frameListMap();
+            auto it = map.find(frameId);
+            if (it == map.end() || it->second.isEmpty()) return "";
 
-            auto* textFrame = dynamic_cast<TagLib::ID3v2::TextIdentificationFrame*>(frames.front());
-            if (!textFrame) return "";
+            auto* tf = dynamic_cast<TagLib::ID3v2::TextIdentificationFrame*>(it->second.front());
+            if (!tf) return "";
 
-            // render() returns the complete frame (header + data), need to skip the header
-            TagLib::ByteVector fullFrame = textFrame->render();
-            
-            // ID3v2.3/2.4 frame header is 10 bytes (2.2 is 6 bytes, but TIT2 is usually 4 characters in 2.3+)
-            // More reliably: use textFrame->toString()? No, that's already decoded.
-            // Actually the safest approach is to use the frame's fieldData via a subclass,
-            // but since we can't, let's extract from render().
-            
-            // ID3v2.3+ header: 4 bytes ID + 4 bytes size + 2 bytes flags = 10 bytes
-            // ID3v2.2 header: 3 bytes ID + 3 bytes size = 6 bytes
-            // TIT2 frame ID is 4 chars, so it's v2.3+
-            size_t headerSize = 10;
-            if (fullFrame.size() <= headerSize) return "";
-            
-            TagLib::ByteVector raw = fullFrame.mid(headerSize); //skipping the header to get raw
-            
-            // Skip the encoding byte (first byte of field data)
-            /*
-            0 = ISO-8859-1 (Latin-1) — this is what our GBK file lies about
-            1 = UTF-16 with BOM
-            2 = UTF-16BE (v2.4 only)
-            3 = UTF-8 (v2.4 only)
-            */
-            if (raw.size() > 1 && (raw[0] == 0 || raw[0] == 1 || raw[0] == 2 || raw[0] == 3)) {
-                raw = raw.mid(1);
+            TagLib::String s = tf->toString();
+
+            std::string out;
+            if (tf->textEncoding() == TagLib::String::Latin1) {
+                // Bytes were never really Latin-1: recover them, then reinterpret
+                std::string bytes = s.to8Bit(false);   // false = Latin-1, one byte per char
+                bool hasHigh = std::any_of(bytes.begin(), bytes.end(),
+                                        [](unsigned char c){ return c >= 0x80; });
+                out = hasHigh ? gbkToUtf8(bytes) : bytes;
+            } else {
+                out = s.to8Bit(true);                  // true = UTF-8; already correctly decoded
             }
 
-
-
-            std::string bytes(raw.data(), raw.size()); //Convert bytevector to string
-
-            // GBK detection heuristic
-            //Heuristic. GBK lead bytes are in 0x81–0xFE. ASCII is 0x00–0x7F
-            bool likelyGbk = false;
-            for (size_t i = 0; i < bytes.size(); ++i) {
-                unsigned char c = bytes[i];
-                if (c >= 0x81 && c <= 0xFE) {
-                    likelyGbk = true;
-                    break;
-                }
-            }
-
-            if (likelyGbk) {
-                return gbkToUtf8(bytes);
-            }
-            return bytes;
+            while (!out.empty() && out.back() == '\0') out.pop_back();
+            return out;
         };
 
         /*
@@ -432,17 +398,17 @@ void AudioProcessor::processFile(
         TCON = genre
         */
 
-        og_title  = getRawTagString(og_tag, "TIT2");
-        og_album  = getRawTagString(og_tag, "TALB");
-        og_artist = getRawTagString(og_tag, "TPE1");
-        og_genre  = getRawTagString(og_tag, "TCON");
+        og_title  = getTagString(og_tag, "TIT2");
+        og_album  = getTagString(og_tag, "TALB");
+        og_artist = getTagString(og_tag, "TPE1");
+        og_genre  = getTagString(og_tag, "TCON");
 
-        log_file->addLogs("og_album: " + og_album);
-        log_file->addLogs("og_artist: " + og_artist);
-        log_file->addLogs("og_genre: " + og_genre);
-        log_file->addLogs("og_title: " + og_title);
+        logs += "og_album: " + og_album + "\n";
+        logs += "og_artist: " + og_artist + "\n";
+        logs += "og_genre: " + og_genre + "\n";
+        logs += "og_title: " + og_title + "\n";
 
-        log_file->addLogs("\n", false);
+        logs += "\n";
 
         if (cover.length())
         {
@@ -467,7 +433,7 @@ void AudioProcessor::processFile(
             //f.save();
         }
 
-        setTags(
+        logs += setTags(
             log_file,
             tag,
             basename,
@@ -512,16 +478,16 @@ void AudioProcessor::processFile(
         og_artist = og_tag->artist().toCString(true);
         og_genre = og_tag->genre().toCString(true);
 
-        log_file->addLogs("og_album: " + og_album);
-        log_file->addLogs("og_artist: " + og_artist);
-        log_file->addLogs("og_genre: " + og_genre);
-        log_file->addLogs("og_title: " + og_title);
-
-        log_file->addLogs("\n", false);
-
         auto *tag = f.tag();
 
-        setTags(
+        logs += "og_album: " + og_album + "\n";
+        logs += "og_artist: " + og_artist + "\n";
+        logs += "og_genre: " + og_genre + "\n";
+        logs += "og_title: " + og_title + "\n";
+
+        logs += "\n";
+
+        logs += setTags(
             log_file,
             tag,
             basename,
@@ -560,14 +526,14 @@ void AudioProcessor::processFile(
         og_artist = og_tag->artist().toCString(true);
         og_genre = og_tag->genre().toCString(true);
 
-        log_file->addLogs("og_album: " + og_album);
-        log_file->addLogs("og_artist: " + og_artist);
-        log_file->addLogs("og_genre: " + og_genre);
-        log_file->addLogs("og_title: " + og_title);
+        logs += "og_album: " + og_album + "\n";
+        logs += "og_artist: " + og_artist + "\n";
+        logs += "og_genre: " + og_genre + "\n";
+        logs += "og_title: " + og_title + "\n";
+        
+        logs += "\n";
 
-        log_file->addLogs("\n", false);
-
-        setTags(
+        logs += setTags(
             log_file,
             tag,
             basename,
@@ -584,7 +550,8 @@ void AudioProcessor::processFile(
         );
         f.save();
     }
-    log_file->addLogs("\n" + std::string(50, '-') + "\n");
+    logs += "\n" + std::string(50, '-') + "\n";
+    log_file->addLogs(logs);
     //addToProcessLogs(logs);
     incrementCount();
     //std::cout << "processed " + file + " see " + copy << std::endl;
