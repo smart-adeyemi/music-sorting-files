@@ -132,7 +132,7 @@ protected:
     }
 
     void TearDown() override {
-        fs::remove_all(tmp_dir);
+        //fs::remove_all(tmp_dir);
     }
 };
 
@@ -144,7 +144,7 @@ TEST_F(FilenameTest, MakeEdit) {
     //fs::path src_file = tmp_dir / "radnom_text_1.txt";
     for (int i = 0; i < 5; i++)
     {
-        names[i]= "radnom_text_" + std::to_string(i) + ".txt";
+        names[i]= "random_text_" + std::to_string(i) + ".txt";
         clean_names[i] = std::to_string(i) + ".txt";
         src_files[i] = tmp_dir / names[i];
         std::ofstream(src_files[i]).put('x');
