@@ -140,6 +140,7 @@ int main(int argc, char *argv[]){
 
     cout << "Found " << entries.size() << " files to process" << endl;
     logs.addLogs("Found " + to_string(entries.size()) + " files to process");
+    logs.addLogs("\n" + std::string(50, '-') + "\n");
 
     for (size_t i = 0; i < entries.size(); ++i) {
         string output_folder = ALBUM.empty() ? "_output" : ALBUM;

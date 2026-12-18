@@ -37,7 +37,6 @@ bool AudioProcessor::is_copy(const std::string &name)
         exists_mutex.lock();
         if (std::find(names.begin(), names.end(), name) != names.end()){
             exists = true;
-            names.push_back(name);
         }
         else{
             exists = false;
@@ -53,7 +52,7 @@ void AudioProcessor::make_copy(
 {
     try 
     {
-        std::filesystem::copy_file(src, des, std::filesystem::copy_options::skip_existing);
+        std::filesystem::copy_file(src, des, std::filesystem::copy_options::overwrite_existing);
     } 
     catch (const std::filesystem::filesystem_error &e) 
     {
@@ -76,14 +75,14 @@ void AudioProcessor::CopyFilter (
     if (is_copy(basename))
     {
         output_file = copy_dir + "/" + filename;
-        make_copy(file, output_dir);
+        make_copy(file, output_file);
         std::cout << "Found copy of " << basename << std::endl;
         return;
     }
 
     output_file = output_dir + "/" + filename;
     make_copy(file, output_file);
-    std::cout << "Adding " << basename << std::endl;
+    std::cout << "Adding " << filename << std::endl;
     return;
 
 };
@@ -365,7 +364,7 @@ void AudioProcessor::processFile(
             og_tag = ogf.ID3v2Tag(true);
         }
 
-        // Helper: extract raw ID3v2 frame bytes and transcode GBK -> UTF-8 if needed.
+
         auto getTagString = [](TagLib::ID3v2::Tag* t, const char* frameId) -> std::string {
             const auto& map = t->frameListMap();
             auto it = map.find(frameId);
@@ -530,7 +529,7 @@ void AudioProcessor::processFile(
         logs += "og_artist: " + og_artist + "\n";
         logs += "og_genre: " + og_genre + "\n";
         logs += "og_title: " + og_title + "\n";
-        
+
         logs += "\n";
 
         logs += setTags(

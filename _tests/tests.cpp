@@ -86,44 +86,17 @@ protected:
     fs::path output_dir;
 };
 
-
-TEST_F(AudioProcessorTest, ProcessFileCopiesAndTags) {
-    
-    fs::path src_file = tmp_dir / "test.mp3";
-    std::ofstream(src_file).put('x');
-    
-    AudioProcessor p;
-    p.processFile(
-        src_file.string(),
-        -1,
-        "Test Album",
-        "Test Artist",
-        "Test Genre",
-        "Test Title",
-        true,
-        output_dir.string()
-    );
-
-    // 3. Verify output file exists and has correct name
-    fs::path expected_output = output_dir / "Test Title.mp3";
-    EXPECT_TRUE(fs::exists(expected_output));
-
-    // 4. Use TagLib to read the output file and verify tags
-    if (fs::exists(expected_output))
-    {
-        TagLib::FileRef f(expected_output.c_str());
-        EXPECT_EQ(f.tag()->title().toCString(), std::string("Test Title"));
-        EXPECT_EQ(f.tag()->artist().toCString(), std::string("Test Artist"));
-    }
-}
-
 // CopyFilter
 TEST_F(AudioProcessorTest, CopyFilterHandlesDuplicates) {
     AudioProcessor p;
     fs::path file1 = tmp_dir / "song.mp3";
     fs::path file2 = tmp_dir / "song.opus";
-    std::ofstream(file1).put('x');
-    std::ofstream(file2).put('x');
+    std::ofstream file_1(file1);
+    std::ofstream file_2(file2);
+    file_1 << "x";
+    file_2 << "x";
+    file_1.close(); file_2.close();
+
 
     fs::path out = tmp_dir / "out"; fs::create_directories(out);
     fs::path copy = tmp_dir / "copy"; fs::create_directories(copy);

@@ -1,0 +1,6 @@
+Removing existing output directory: /home/smart/Documents/Github Projects/Music Sorting Stuff/_tests/_test_files/copies/_output
+Created output directory: /home/smart/Documents/Github Projects/Music Sorting Stuff/_tests/_test_files/copies/_output
+Removing existing copy directory: /home/smart/Documents/Github Projects/Music Sorting Stuff/_tests/_test_files/copies/_copies
+Created copy directory: /home/smart/Documents/Github Projects/Music Sorting Stuff/_tests/_test_files/copies/_copies
+Found 8 files to process
+ - Output in: /home/smart/Documents/Github Projects/Music Sorting Stuff/_tests/_test_files/copies/_output

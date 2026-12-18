@@ -24,7 +24,7 @@ int main (int argc, char * argv[])
     ThreadPool t;
     LogFile logs(FILE_PATH.parent_path() / "logs" / "copy_filter_logs.txt");
     p.addLogFile(&logs);
-    string TARGET_DIR,
+    string TARGET_DIR = config.get("target_dir"),
     COPY_DIR,
     OUTPUT_DIR,
     NORMALIZED_DIR;

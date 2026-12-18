@@ -36,6 +36,9 @@ target_link_libraries(yo_kaze PRIVATE audio_lib)
 add_executable(releases releases.cpp)
 target_link_libraries(releases PRIVATE audio_lib)
 
+add_executable(copy_filter_threads copy_filter_threads.cpp)
+target_link_libraries(copy_filter_threads PRIVATE audio_lib)
+
 add_executable(cleanname cleanname.cpp)
 target_link_libraries(cleanname PRIVATE audio_lib)
 
