@@ -12,22 +12,25 @@ const fs::path FILE_PATH = fs::absolute(__FILE__);
 const fs::path LOGS_PATH = FILE_PATH.parent_path() / "logs" / "edit_music_logs.txt";
 
 int main(int argc, char *argv[]){
-    ConfigFile configFile;
-    if (!configFile.load("configs/edit_music_config.txt"))
-        cout << "Config file didn't load" << endl;
-
     AudioProcessor p;
     ThreadPool t;
     LogFile logs(LOGS_PATH);
     p.addLogFile(&logs);
-    string TARGET_DIR,
-    ALBUM,
-    ARTIST,
-    GENRE,
-    NORMALIZED_DIR,
-    DEFAULT_DIR=configFile.get("default_dir");
+    ConfigFile config;
+    if (!config.load("configs/edit_music_config.txt"))
+    {
+        cout << "Config file didn't load" << endl;
+        logs.addLogs("config file didn't load\n");
+    }
 
-    bool TITLE_FLAG = configFile.getInt("title_flag");
+    string TARGET_DIR=config.get("target_dir"),
+    ALBUM=config.get("album"),
+    ARTIST=config.get("artist"),
+    GENRE=config.get("genre"),
+    NORMALIZED_DIR,
+    DEFAULT_DIR=config.get("default_dir");
+
+    bool TITLE_FLAG = config.getInt("title_flag");
 
     for (int i = 1; i < argc; i++){
         string tag = argv[i];

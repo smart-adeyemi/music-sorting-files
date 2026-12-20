@@ -16,14 +16,17 @@ const fs::path FILE_PATH = fs::absolute(__FILE__);
 
 int main (int argc, char * argv[])
 {
-    ConfigFile config;
-    if (!config.load("configs/copy_filter_config.txt"))
-        cout << "Config file didn't load" << endl;
-
     AudioProcessor p;
     ThreadPool t;
     LogFile logs(FILE_PATH.parent_path() / "logs" / "copy_filter_logs.txt");
     p.addLogFile(&logs);
+    ConfigFile config;
+    if (!config.load("configs/copy_filter_config.txt"))
+    {
+        cout << "Config file didn't load" << endl;
+        logs.addLogs("config file didn't load\n");
+    }
+
     string TARGET_DIR = config.get("target_dir"),
     COPY_DIR,
     OUTPUT_DIR,

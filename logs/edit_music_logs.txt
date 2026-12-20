@@ -1,83 +1,1494 @@
-target_dir is: 
-Using default directory: /home/smart/Music/_Music Downloads/_singletons/
-Using directory: /home/smart/Music/_Music Downloads/_singletons
-Removing existing output directory: /home/smart/Music/_Music Downloads/_singletons/_Singletons/
-Created output directory: /home/smart/Music/_Music Downloads/_singletons/_Singletons/
-Found 5 files to process
-/home/smart/Music/_Music Downloads/_singletons/Artcore ｜ Jun0(결정체) - BLANK.mp3
+target_dir is: /home/smart/Music/_Music Downloads/BlazBlue OST/
+Using directory: /home/smart/Music/_Music Downloads/BlazBlue OST
+Created output directory: /home/smart/Music/_Music Downloads/BlazBlue OST/BlazBlue Music/
+Found 99 files to process
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Thin RED Line II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Thin RED Line II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Thin RED Line II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Bloodline.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Bloodline
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Bloodline
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Queen of rose II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Queen of rose II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Queen of rose II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Active Angel II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Active Angel II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Active Angel II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Bang!Bang!Bigbang! -正義上等！ヒーロー登場！-.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Bang Shishigami(CV:Tsuyoshi Koyama)
+og_genre: Music
+og_title: Bang!Bang!Bigbang! -正義上等！ヒーロー登場！-
+
+set album: BlazBlue Music
+stuck with artist: Bang Shishigami(CV:Tsuyoshi Koyama)
+stuck with genre: Music
+set title: Bang!Bang!Bigbang! -正義上等！ヒーロー登場！-
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Bullet Dance.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Bullet Dance
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Bullet Dance
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Black aggression.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Black aggression
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Black aggression
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/SUSANOOH II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: SUSANOOH II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: SUSANOOH II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Black Onslaught II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Black Onslaught II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Black Onslaught II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Childish killer.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Mary Dale Sanchez
+og_genre: Music
+og_title: Childish killer
+
+set album: BlazBlue Music
+stuck with artist: Mary Dale Sanchez
+stuck with genre: Music
+set title: Childish killer
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/CHRONORISE.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: CHRONORISE
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: CHRONORISE
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Howling Moon.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Howling Moon
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Howling Moon
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Black Onslaught.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Black Onslaught
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Black Onslaught
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/White Requiem.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: White Requiem
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: White Requiem
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Reincarnation.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Reincarnation
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Reincarnation
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Stardust memory.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Stardust memory
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Stardust memory
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Awakening The Chaos II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Awakening The Chaos II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Awakening The Chaos II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/VARIABLE HEART.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: VARIABLE HEART
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: VARIABLE HEART
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Justice Sword.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Justice Sword
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Justice Sword
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Jaeger.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Jaeger
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Jaeger
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Crystal Forest.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Crystal Forest
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Crystal Forest
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Under Heaven Destruction.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Under Heaven Destruction
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Under Heaven Destruction
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Sector7.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Sector7
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Sector7
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/お前の鉄槌に釘を打て.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: HIRONOBU KAGEYAMA
+og_genre: Music
+og_title: お前の鉄槌に釘を打て
+
+set album: BlazBlue Music
+stuck with artist: HIRONOBU KAGEYAMA
+stuck with genre: Music
+set title: お前の鉄槌に釘を打て
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/in the shadows.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: in the shadows
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: in the shadows
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Dissonance.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Dissonance
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Dissonance
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Condemnation Wings.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Condemnation Wings
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Condemnation Wings
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/烈風 II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: 烈風 II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: 烈風 II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Blue sanction (Short ver).mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Faylan
+og_genre: Music
+og_title: Blue sanction (Short ver)
+
+set album: BlazBlue Music
+stuck with artist: Faylan
+stuck with genre: Music
+set title: Blue sanction (Short ver)
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Active Angel.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Active Angel
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Active Angel
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Lust SIN.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Lust SIN
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Lust SIN
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Gluttony Fang II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Gluttony Fang II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Gluttony Fang II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Imperial Code II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Imperial Code II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Imperial Code II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Alexandrite II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Alexandrite II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Alexandrite II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Plastic Night II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Plastic Night II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Plastic Night II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Under Heaven Destruction II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Under Heaven Destruction II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Under Heaven Destruction II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Walpurgisnacht.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Walpurgisnacht
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Walpurgisnacht
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Weak Executioner II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Weak Executioner II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Weak Executioner II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/舞神.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: 舞神
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: 舞神
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/MOTOR HEAD II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: MOTOR HEAD II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: MOTOR HEAD II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Memory of Tears II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Memory of Tears II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Memory of Tears II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Awakening The Chaos.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Awakening The Chaos
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Awakening The Chaos
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/[BLAZBLUE CPEX OPENING FULL] Faylan - Blue Desire.mp3
 
 og_album: 
-og_artist: Yo Kaze
-og_genre: Music
-og_title: Artcore | Jun0(결정체) - BLANK
+og_artist: Martian Culture
+og_genre: Gaming
+og_title: [BLAZBLUE CPEX OPENING FULL] Faylan - Blue Desire
 
-set album: _Singletons
-stuck with artist: Yo Kaze
-stuck with genre: Music
-set title: Artcore ｜ Jun0(결정체) - BLANK
+set album: BlazBlue Music
+stuck with artist: Martian Culture
+stuck with genre: Gaming
+set title: [BLAZBLUE CPEX OPENING FULL] Faylan - Blue Desire
 No tracknumber set: -1
 
 --------------------------------------------------
 
-/home/smart/Music/_Music Downloads/_singletons/Just ditch the cause.mp3
+/home/smart/Music/_Music Downloads/BlazBlue OST/YOMOTSUHIRASAKA.mp3
 
-og_album: Just ditch the cause
-og_artist: NAOKI, Arc System Works
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
 og_genre: Music
-og_title: Just ditch the cause
+og_title: YOMOTSUHIRASAKA
 
-set album: _Singletons
-stuck with artist: NAOKI, Arc System Works
+set album: BlazBlue Music
+stuck with artist: Arc System Works
 stuck with genre: Music
-set title: Just ditch the cause
+set title: YOMOTSUHIRASAKA
 No tracknumber set: -1
 
 --------------------------------------------------
 
-/home/smart/Music/_Music Downloads/_singletons/Be Mine For Christmas.mp3
+/home/smart/Music/_Music Downloads/BlazBlue OST/Catus Carnival II.mp3
 
-og_album: What Christmas Means
-og_artist: Kem, Ledisi
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
 og_genre: Music
-og_title: Be Mine For Christmas
+og_title: Catus Carnival II
 
-set album: _Singletons
-stuck with artist: Kem, Ledisi
+set album: BlazBlue Music
+stuck with artist: Arc System Works
 stuck with genre: Music
-set title: Be Mine For Christmas
+set title: Catus Carnival II
 No tracknumber set: -1
 
 --------------------------------------------------
 
-/home/smart/Music/_Music Downloads/_singletons/Rebellion III.mp3
+/home/smart/Music/_Music Downloads/BlazBlue OST/Weak Executioner.mp3
 
-og_album: Rebellion III
-og_artist: NAOKI, Arc System Works
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
 og_genre: Music
-og_title: Rebellion III
+og_title: Weak Executioner
 
-set album: _Singletons
-stuck with artist: NAOKI, Arc System Works
+set album: BlazBlue Music
+stuck with artist: Arc System Works
 stuck with genre: Music
-set title: Rebellion III
+set title: Weak Executioner
 No tracknumber set: -1
 
 --------------------------------------------------
 
-/home/smart/Music/_Music Downloads/_singletons/Sotsugyou Memories Sayonara Anata.mp3
+/home/smart/Music/_Music Downloads/BlazBlue OST/破壊神.mp3
 
-og_album: Sotsugyou Memories - Sayonara,Anata.
-og_artist: Miku Sawai
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (1)
+og_artist: Arc System Works
 og_genre: Music
-og_title: Sotsugyou Memories Sayonara Anata
+og_title: 破壊神
 
-set album: _Singletons
-stuck with artist: Miku Sawai
+set album: BlazBlue Music
+stuck with artist: Arc System Works
 stuck with genre: Music
-set title: Sotsugyou Memories Sayonara Anata
+set title: 破壊神
 No tracknumber set: -1
 
 --------------------------------------------------
 
- - Processed: 5
- - Output in: /home/smart/Music/_Music Downloads/_singletons/_Singletons/
+/home/smart/Music/_Music Downloads/BlazBlue OST/X-matic II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: X-matic II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: X-matic II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/END GAZER.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Haruka Shimotsuki
+og_genre: Music
+og_title: END GAZER
+
+set album: BlazBlue Music
+stuck with artist: Haruka Shimotsuki
+stuck with genre: Music
+set title: END GAZER
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Gluttony Fang.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Gluttony Fang
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Gluttony Fang
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Imperial Code.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Imperial Code
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Imperial Code
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Stardust Memory ～永遠の日々～.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: NOEL=VERMILLION(CV:Kanako Kondo)
+og_genre: Music
+og_title: Stardust Memory ～永遠の日々～
+
+set album: BlazBlue Music
+stuck with artist: NOEL=VERMILLION(CV:Kanako Kondo)
+stuck with genre: Music
+set title: Stardust Memory ～永遠の日々～
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Plastic Night.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Plastic Night
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Plastic Night
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/X-matic.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: X-matic
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: X-matic
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Blood Pain.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Blood Pain
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Blood Pain
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/THE HIGHLANDER.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: THE HIGHLANDER
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: THE HIGHLANDER
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Condemnation Wings II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Condemnation Wings II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Condemnation Wings II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Sword of Doom.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Kae Hanazawa
+og_genre: Music
+og_title: Sword of Doom
+
+set album: BlazBlue Music
+stuck with artist: Kae Hanazawa
+stuck with genre: Music
+set title: Sword of Doom
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Howling Moon II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Howling Moon II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Howling Moon II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/God of War.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: God of War
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: God of War
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Blood Pain II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Blood Pain II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Blood Pain II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Endless Despair.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Endless Despair
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Endless Despair
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Spirit of Fire.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Spirit of Fire
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Spirit of Fire
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/The Tyrant.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: The Tyrant
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: The Tyrant
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/SIX-HEROES.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: SIX-HEROES
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: SIX-HEROES
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Oriental Flower.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Oriental Flower
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Oriental Flower
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Marionette Purple II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Marionette Purple II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Marionette Purple II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Queen of rose.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Queen of rose
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Queen of rose
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Bullet Dance II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Bullet Dance II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Bullet Dance II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Nightmare Fiction II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Nightmare Fiction II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Nightmare Fiction II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Endless Despair II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Endless Despair II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Endless Despair II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/MOTOR HEAD.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: MOTOR HEAD
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: MOTOR HEAD
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Catus Carnival.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Catus Carnival
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Catus Carnival
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Thin RED Line.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Thin RED Line
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Thin RED Line
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/SUSANOOH.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: SUSANOOH
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: SUSANOOH
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Pandora tears.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Kanako Kondo
+og_genre: Music
+og_title: Pandora tears
+
+set album: BlazBlue Music
+stuck with artist: Kanako Kondo
+stuck with genre: Music
+set title: Pandora tears
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Black & White.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Black & White
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Black & White
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Blazblue： Central Fiction Opening full - True Blue.mp3
+
+og_album: 
+og_artist: Ascarion
+og_genre: Music
+og_title: Blazblue: Central Fiction Opening full - True Blue
+
+set album: BlazBlue Music
+stuck with artist: Ascarion
+stuck with genre: Music
+set title: Blazblue： Central Fiction Opening full - True Blue
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/THE WORLD END.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: THE WORLD END
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: THE WORLD END
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/CHRONOPHANTASMA.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: CHRONOPHANTASMA
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: CHRONOPHANTASMA
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Rebellion.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Rebellion
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Rebellion
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Marionette Purple.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Marionette Purple
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Marionette Purple
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Stardust Memories (CHROver).mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Stardust Memories (CHROver)
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Stardust Memories (CHROver)
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Rebellion II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Rebellion II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Rebellion II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/STAND UNRIVALED.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: STAND UNRIVALED
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: STAND UNRIVALED
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/深蒼.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (2)
+og_artist: Tsubaki=Yayoi (CV:Asami Imai)
+og_genre: Music
+og_title: 深蒼
+
+set album: BlazBlue Music
+stuck with artist: Tsubaki=Yayoi (CV:Asami Imai)
+stuck with genre: Music
+set title: 深蒼
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Lust SIN II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Lust SIN II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Lust SIN II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/烈風.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CALAMITY TRIGGER (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: 烈風
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: 烈風
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Alexandrite.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Alexandrite
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Alexandrite
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Sword of Doom II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Fuki
+og_genre: Music
+og_title: Sword of Doom II
+
+set album: BlazBlue Music
+stuck with artist: Fuki
+stuck with genre: Music
+set title: Sword of Doom II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Fatal Judge.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Fatal Judge
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Fatal Judge
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Oriental Flower II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (3)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Oriental Flower II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Oriental Flower II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Science Fiction.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Science Fiction
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Science Fiction
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/in JUSTICE.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (1)
+og_artist: Arc System Works
+og_genre: Music
+og_title: in JUSTICE
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: in JUSTICE
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Nightmare Fiction.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Nightmare Fiction
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Nightmare Fiction
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Memory of Tears.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CONTINUUM SHIFT (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Memory of Tears
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Memory of Tears
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/White Requiem II.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (4)
+og_artist: Arc System Works
+og_genre: Music
+og_title: White Requiem II
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: White Requiem II
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/conciliation.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CENTRALFICTION (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: conciliation
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: conciliation
+No tracknumber set: -1
+
+--------------------------------------------------
+
+/home/smart/Music/_Music Downloads/BlazBlue OST/Silent Scream.mp3
+
+og_album: BLAZBLUE SOUND COMPLETE BOX CHRONOPHANTASMA (2)
+og_artist: Arc System Works
+og_genre: Music
+og_title: Silent Scream
+
+set album: BlazBlue Music
+stuck with artist: Arc System Works
+stuck with genre: Music
+set title: Silent Scream
+No tracknumber set: -1
+
+--------------------------------------------------
+
+ - Processed: 99
+ - Output in: /home/smart/Music/_Music Downloads/BlazBlue OST/BlazBlue Music/

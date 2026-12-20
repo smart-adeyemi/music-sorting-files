@@ -2,6 +2,7 @@
 #include "threadpool.h"
 #include "audioprocessor.h"
 #include "logfile.h"
+#include "configfile.h"
 #include <string>
 #include <filesystem>
 #include <algorithm>
@@ -19,6 +20,12 @@ int main (int argc, char * argv[])
     ThreadPool t;
     LogFile logs(FILE_PATH.parent_path() / "logs" / "yo_kaze_logs.txt");
     p.addLogFile(&logs);
+    ConfigFile config;
+    if (!config.load("configs/yo_kaze_config.txt"));
+    {
+        cout << "Config file didn't load" << endl;
+        logs.addLogs("config file didn't load\n");
+    }
     string TARGET_DIR,
     COPY_DIR,
     OUTPUT_DIR,
