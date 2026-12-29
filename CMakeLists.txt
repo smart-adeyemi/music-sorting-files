@@ -42,6 +42,9 @@ target_link_libraries(copy_filter_threads PRIVATE audio_lib)
 add_executable(cleanname cleanname.cpp)
 target_link_libraries(cleanname PRIVATE audio_lib)
 
+add_executable(music_csv music_csv.cpp)
+target_link_libraries(music_csv PRIVATE audio_lib)
+
 add_executable(tests _tests/tests.cpp)
 target_link_libraries(tests PRIVATE audio_lib GTest::gtest_main)
 

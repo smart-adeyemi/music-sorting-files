@@ -59,6 +59,11 @@ class AudioProcessor{
             log_file->addLogs(log, newline);
         };
 
+        void addCsvLog(
+            const std::filesystem::path &file,
+            LogFile * csv
+        );
+
 
     private:
         std::atomic<int> count{0};

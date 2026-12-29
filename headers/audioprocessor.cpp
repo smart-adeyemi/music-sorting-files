@@ -557,3 +557,37 @@ void AudioProcessor::processFile(
     return;
 };
 
+void AudioProcessor::addCsvLog(
+    const std::filesystem::path &file,
+    LogFile * csv
+)
+{
+    std::string extension = file.extension().string();
+    std::string basename = file.stem().string();
+
+    TagLib::FileRef f(file.c_str());
+    if (f.isNull() || !f.tag()) {
+        std::cerr << "Could not read tags: " << file << '\n';
+        return;
+    }
+    
+    TagLib::Tag * tag = f.tag();
+    
+    std::string og_album = tag->album().toCString(true),
+    og_artist = tag->artist().toCString(true),
+    og_genre = tag->genre().toCString(true), 
+    og_title = tag->title().toCString(true);
+    int tracknumber = tag->track(),
+    year = tag->year();
+
+    std::string line = 
+        og_title + "\t" +
+        og_album + "\t" +
+        og_artist + "\t" +
+        og_genre + "\t" +
+        std::to_string(tracknumber) + "\t" +
+        std::to_string(year) + "\t" +
+        file.string();
+
+    csv->addLogs(line);
+}
