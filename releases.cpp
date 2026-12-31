@@ -20,7 +20,7 @@ int main(int argc, char *argv[]){
     ThreadPool t;
     LogFile logs(FILE_PATH.parent_path() / "logs" / "releases_logs.txt");
     p.addLogFile(&logs);
-    string TARGET_DIR,
+    string TARGET_DIR=configFile.get("target_dir"),
     ARTIST=configFile.get("artist"),
     GENRE,
     NORMALIZED_DIR,
@@ -155,7 +155,7 @@ int main(int argc, char *argv[]){
                 {
                     album = ARTIST + " Singles";
                     tracknumber = -1;
-                    output_folder = fs::path(OUTPUT_PATH) / (ARTIST + "_Singles");
+                    output_folder = fs::path(OUTPUT_PATH) / ("_Singles " + ARTIST);
                 }
                 else {
                     album = split(dir_entry.path().string(), "/").back();
